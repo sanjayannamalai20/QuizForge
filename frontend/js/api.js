@@ -1,5 +1,5 @@
 // Render Backend API URL
-const API_BASE = "https://YOUR-RENDER-URL.onrender.com/api";
+const API_BASE = 'https://quizforge-blz1.onrender.com/api';
 
 /**
  * Common API request handler
