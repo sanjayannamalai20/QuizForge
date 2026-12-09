@@ -1,11 +1,21 @@
-const app = require('./app');
-const connectDB = require('./config/db');
+
+const app = require("./app");
+const connectDB = require("./config/db");
 
 const PORT = process.env.PORT || 5000;
 
-// Connect Database then Start Server
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`http://localhost:${PORT}`);
-  });
-});
+// Connect to MongoDB before starting the server
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`QuizForge server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start QuizForge server:", error);
+    process.exit(1);
+  }
+};
+
+startServer();
