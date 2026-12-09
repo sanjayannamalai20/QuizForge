@@ -199,3 +199,9 @@ The server will start listening at: `http://localhost:5000`
 3. **Server-Side Authority**: Frontend scores, timer values, user IDs, and correct answers are never trusted. All calculations occur strictly on the backend.
 4. **Data Sanitization**: The endpoint sending questions to students (`POST /api/attempts/start/:quizId`) explicitly removes `correctAnswer` from response payloads to prevent browser inspection leaks.
 5. **Duplicate Prevention**: Prevents double submissions or multiple completed attempts unless admin permissions reset them.
+
+
+# Demo Link
+
+Frontend - `https://quizforge-assessment.netlify.app/admin/login.html`
+Backend - `https://quizforge-blz1.onrender.com`
